@@ -101,7 +101,7 @@ public class RegressionTestingHelper {
             ValidationProfile customProfile, Set<String> fileNames) throws JAXBException, IOException {
         MetadataFixerConfig fixConf = FixerFactory.configFromValues("test");
         ValidatorConfig validatorConfig = new ValidatorConfigBuilder().flavour(flavour)
-                .defaultFlavour(PDFAFlavour.NO_FLAVOUR).recordPasses(true).maxFails(0)
+                .defaultFlavour(PDFAFlavour.NO_FLAVOUR).recordPasses(true).maxJobFailuresDisplayed(-1).maxFails(0)
                 .isLogsEnabled(true).showErrorMessages(true).build();
         ProcessorConfig processorConfig = ProcessorFactory.fromValues(validatorConfig, null,
                 null, fixConf, EnumSet.of(TaskType.VALIDATE),

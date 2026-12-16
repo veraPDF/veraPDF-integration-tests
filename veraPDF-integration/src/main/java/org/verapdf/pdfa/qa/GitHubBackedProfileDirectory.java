@@ -36,6 +36,7 @@ import java.net.URL;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -167,7 +168,7 @@ public class GitHubBackedProfileDirectory implements ProfileDirectory {
 			profilePath.append("-"); //$NON-NLS-1$
 			profilePath.append(flavour.getLevel().getCode());
 		} else {
-			profilePath.append(flavour.getLevel().getCode().toUpperCase()); //$NON-NLS-1$
+			profilePath.append(flavour.getLevel().getCode().toUpperCase(Locale.ROOT)); //$NON-NLS-1$
 		}
 		profilePath.append(XML_SUFFIX);
 		return profilePath.toString();
